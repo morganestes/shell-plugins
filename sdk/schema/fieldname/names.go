@@ -35,6 +35,7 @@ const (
 	Host            = sdk.FieldName("Host")
 	HostAddress     = sdk.FieldName("Host Address")
 	Key             = sdk.FieldName("Key")
+	MachineToken    = sdk.FieldName("Machine Token")
 	MFASerial       = sdk.FieldName("MFA Serial")
 	Mode            = sdk.FieldName("Mode")
 	Namespace       = sdk.FieldName("Namespace")
@@ -90,6 +91,7 @@ func ListAll() []sdk.FieldName {
 		Host,
 		HostAddress,
 		Key,
+		MachineToken,
 		MFASerial,
 		Mode,
 		Namespace,
