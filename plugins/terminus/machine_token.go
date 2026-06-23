@@ -94,6 +94,13 @@ func TryTerminusConfigFile() sdk.Importer {
 	})
 }
 
+func TokenCachePath(in sdk.ImportInput) string {
+	if envPath, ok := os.LookupEnv("TERMINUS_TOKENS_DIR"); ok && envPath != "" {
+		return envPath
+	}
+	return filepath.Join(in.HomeDir, ".terminus/cache/tokens")
+}
+
 // TryTerminusTokenCache imports a machine token from the Terminus cache directory.
 //
 // Terminus stores cached session tokens under ~/.terminus/cache/tokens, and each
@@ -101,7 +108,11 @@ func TryTerminusConfigFile() sdk.Importer {
 // importer simply returns no candidates.
 func TryTerminusTokenCache() sdk.Importer {
 	return func(ctx context.Context, in sdk.ImportInput, out *sdk.ImportOutput) {
-		tokenDir := filepath.Join(in.HomeDir, ".terminus/cache/tokens")
+		if _, err := os.Stat(TokenCachePath(in)); os.IsNotExist(err) {
+			return
+		}
+
+		tokenDir := TokenCachePath(in)
 		tokenFiles, err := os.ReadDir(tokenDir)
 		if err != nil {
 			return
@@ -113,7 +124,7 @@ func TryTerminusTokenCache() sdk.Importer {
 			}
 
 			tokenFileName := tokenFile.Name()
-			tokenPath := "~/.terminus/cache/tokens/" + tokenFileName
+			tokenPath := filepath.Join(tokenDir, tokenFileName)
 
 			importer.TryFile(tokenPath, func(
 				ctx context.Context,
