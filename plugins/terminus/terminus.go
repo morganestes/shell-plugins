@@ -72,7 +72,7 @@ func NeedsAuth_NotArtCommands() sdk.NeedsAuthentication {
 }
 
 func NeedsAuth_AuthCommands() sdk.NeedsAuthentication {
-	return needsauth.IfAll(
+	return needsauth.IfAny(
 		needsauth.ForCommand("auth:login"),
 		needsauth.ForCommand("login"),
 	)
